@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Dashboard</title>
+    <style>
+        :root {
+            font-family: Arial, sans-serif;
+            color: #222;
+            background: #f4f7fb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 220px;
+            background: #1b254b;
+            color: #fff;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .sidebar h2 {
+            margin: 0;
+            font-size: 1.25rem;
+            letter-spacing: 0.04em;
+        }
+
+        .nav-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .nav-buttons button {
+            display: block;
+            width: 100%;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.12);
+            color: #fff;
+            font-size: 0.98rem;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            text-align: left;
+        }
+
+        .nav-buttons button:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .main {
+            flex: 1;
+            padding: 32px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2rem;
+            letter-spacing: -0.03em;
+        }
+
+        .header p {
+            margin: 8px 0 0;
+            color: #5a657d;
+            max-width: 560px;
+            line-height: 1.6;
+        }
+
+        .notebooks {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+
+        .notebook-card {
+            border-radius: 22px;
+            padding: 24px;
+            color: #fff;
+            min-height: 180px;
+            box-shadow: 0 18px 35px rgba(20, 31, 72, 0.12);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .notebook-card span {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.18);
+            font-size: 0.85rem;
+            letter-spacing: 0.02em;
+        }
+
+        .notebook-card h2 {
+            margin: 16px 0 12px;
+            font-size: 1.5rem;
+        }
+
+        .notebook-card p {
+            margin: 0;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+
+        .notebook-card::after {
+            content: "";
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            opacity: 0.25;
+            right: -30px;
+            top: -30px;
+        }
+
+        .notebook-card.english { background: linear-gradient(135deg, #d82348, #ff6e92); }
+        .notebook-card.science { background: linear-gradient(135deg, #1f8a4d, #64d06c); }
+        .notebook-card.social { background: linear-gradient(135deg, #f27b20, #ffb66d); }
+        .notebook-card.filipino { background: linear-gradient(135deg, #e64395, #ff92c3); }
+        .notebook-card.math { background: linear-gradient(135deg, #2860d4, #5ea1ff); }
+
+        .notebook-card.english::after { background: #ffcee0; }
+        .notebook-card.science::after { background: #9ef0b3; }
+        .notebook-card.social::after { background: #ffd7ae; }
+        .notebook-card.filipino::after { background: #ffc5db; }
+        .notebook-card.math::after { background: #aed4ff; }
+
+        .note-list {
+            margin-top: 24px;
+            display: grid;
+            gap: 14px;
+        }
+
+        .note-item {
+            background: #fff;
+            border-radius: 16px;
+            padding: 18px 20px;
+            box-shadow: 0 12px 24px rgba(17, 37, 82, 0.08);
+        }
+
+        .note-item h3 {
+            margin: 0 0 8px;
+            font-size: 1rem;
+            color: #1d2644;
+        }
+
+        .note-item p {
+            margin: 0;
+            color: #5e6a88;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 860px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+                flex-wrap: wrap;
+            }
+
+            .nav-buttons {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .nav-buttons button {
+                width: auto;
+                flex: 1 1 48%;
+            }
+
+            .main {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div>
+            <h2>School Hub</h2>
+            <p style="color: #b9c2dc; font-size: 0.95rem; margin: 8px 0 0; max-width: 180px; line-height: 1.5;">Virtual notebooks and quick school navigation.</p>
+        </div>
+        <div class="nav-buttons">
+            <button>Home</button>
+            <button>Files</button>
+            <button>Calendar</button>
+            <button onclick="location.href='index.html'">Log out</button>
+        </div>
+    </aside>
+    <main class="main">
+        <section class="header">
+            <div>
+                <h1>Virtual Notebooks</h1>
+                <p>Access your subject notebooks, review lessons, and stay organized with a color-coded school dashboard.</p>
+            </div>
+            <div style="text-align: right; color: #5a657d; font-size: 0.95rem;">Today is April 27, 2026</div>
+        </section>
+
+        <section class="notebooks">
+            <article class="notebook-card english">
+                <span>AY 2026-2027</span>
+                <h2>English</h2>
+                <p>Reading, writing, and literature activities for vocabulary, grammar, and communication skills.</p>
+            </article>
+            <article class="notebook-card science">
+                <span>AY 2026-2027</span>
+                <h2>Science</h2>
+                <p>Explore experiments, biology, physics, and hands-on science investigations.</p>
+            </article>
+            <article class="notebook-card social">
+                <span>AY 2026-2027</span>
+                <h2>Social Studies</h2>
+                <p>History, geography, civics, and social learning materials in one notebook.</p>
+            </article>
+            <article class="notebook-card filipino">
+                <span>AY 2026-2027</span>
+                <h2>Filipino</h2>
+                <p>Language lessons, reading practice, and culture studies for Filipino learners.</p>
+            </article>
+            <article class="notebook-card math">
+                <span>AY 2026-2027</span>
+                <h2>Math</h2>
+                <p>Numbers, algebra, geometry, and problem-solving lessons for every level.</p>
+            </article>
+        </section>
+
+        <section class="note-list">
+            <div class="note-item">
+                <h3>Today's Highlight</h3>
+                <p>Review your English notebook for the weekly reading reflection, then open Science for the lab notes.</p>
+            </div>
+            <div class="note-item">
+                <h3>Upcoming Event</h3>
+                <p>Calendar reminder: Social Studies group project due Friday, and Math quiz on Monday.</p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

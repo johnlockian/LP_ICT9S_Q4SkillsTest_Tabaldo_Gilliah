@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1f3c88 0%, #3b8dff 100%);
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            color: #ffffff;
+        }
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 36px 32px;
+            border-radius: 24px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+            background: rgba(255, 255, 255, 0.11);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        .login-card h1 {
+            margin: 0 0 20px;
+            font-size: 2rem;
+            letter-spacing: 0.02em;
+        }
+        .login-card p {
+            margin: 0 0 28px;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.84);
+        }
+        .field-group {
+            margin-bottom: 18px;
+            display: flex;
+            flex-direction: column;
+        }
+        .field-group label {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        .field-group input {
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .field-group input::placeholder {
+            color: rgba(255, 255, 255, 0.68);
+        }
+        .field-group input:focus {
+            background: rgba(255, 255, 255, 0.22);
+            transform: translateY(-1px);
+        }
+        .submit-button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 14px 16px;
+            border: none;
+            border-radius: 14px;
+            background: #fff;
+            color: #1f3c88;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+        }
+        .button-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-top: 12px;
+        }
+        .cancel-button {
+            flex: 1;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            background: transparent;
+            color: #ffffff;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .cancel-button:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+        .attempts {
+            margin-top: 10px;
+            font-size: 0.92rem;
+            color: rgba(255, 255, 255, 0.85);
+            text-align: right;
+        }
+        .checkbox-group {
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+        }
+        .checkbox-group label {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .checkbox-group input {
+            width: 18px;
+            height: 18px;
+            accent-color: #ffffff;
+        }
+        .note {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.72);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h1>Secure Login</h1>
+        <p>Please enter your credentials to access the dashboard.</p>
+        <form id="loginForm">
+            <div class="field-group">
+                <label for="uname">Username</label>
+                <input type="text" id="uname" placeholder="Enter username" autocomplete="username" required>
+            </div>
+            <div class="field-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter password" autocomplete="current-password" required>
+            </div>
+            <div class="field-group checkbox-group">
+                <label>
+                    <input type="checkbox" id="stayLoggedIn">
+                    Stay logged in
+                </label>
+            </div>
+            <div class="button-row">
+                <button type="submit" class="submit-button" id="loginButton">Log In</button>
+                <button type="button" class="cancel-button" id="cancelButton">Cancel</button>
+            </div>
+            <div class="attempts" id="attemptsMessage">Attempts left: 3</div>
+        </form>
+        <div class="note">Valid credentials: <strong>franz / jeremy_fraser123</strong></div>
+    </div>
+
+    <script>
+        var maxAttempts = 3;
+        var attemptsLeft = maxAttempts;
+
+        var loginForm = document.getElementById('loginForm');
+        var loginButton = document.getElementById('loginButton');
+        var cancelButton = document.getElementById('cancelButton');
+        var attemptsMessage = document.getElementById('attemptsMessage');
+
+        loginForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            if (attemptsLeft <= 0) {
+                alert('Too many failed attempts. The login button is locked.');
+                return;
+            }
+
+            var username = document.getElementById('uname').value.trim();
+            var password = document.getElementById('password').value;
+            var stayLoggedIn = document.getElementById('stayLoggedIn').checked;
+
+            if (!username || !password) {
+                alert('Please enter both username and password.');
+                return;
+            }
+
+            if (username === 'franz' && password === 'jeremy_fraser123') {
+                var stayText = stayLoggedIn ? ' Stay logged in enabled.' : '';
+                alert('Welcome, ' + username + '! Authentication successful.' + stayText);
+                attemptsLeft = maxAttempts;
+                attemptsMessage.textContent = 'Attempts left: ' + attemptsLeft;
+                window.location.href = 'dashboard.html';
+            } else {
+                attemptsLeft -= 1;
+                if (attemptsLeft <= 0) {
+                    loginButton.disabled = true;
+                    loginButton.textContent = 'Locked';
+                    attemptsMessage.textContent = 'No attempts left. Button locked.';
+                    alert('You have failed three times. The login button is now locked.');
+                } else {
+                    attemptsMessage.textContent = 'Attempts left: ' + attemptsLeft;
+                    if (username === 'franz') {
+                        alert('Incorrect password for user "' + username + '". Please try again.');
+                    } else if (password === 'jeremy_fraser123') {
+                        alert('The username "' + username + '" is not recognized.');
+                    } else {
+                        alert('Invalid username or password. Please try again.');
+                    }
+                }
+            }
+        });
+
+        cancelButton.addEventListener('click', function() {
+            document.getElementById('uname').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('stayLoggedIn').checked = false;
+            attemptsLeft = maxAttempts;
+            attemptsMessage.textContent = 'Attempts left: ' + attemptsLeft;
+            loginButton.disabled = false;
+            loginButton.textContent = 'Log In';
+        });
+    </script>
+</body>
+</html>
